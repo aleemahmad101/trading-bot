@@ -11,3 +11,5 @@ user_data/*.sqlite*
 reference/
 install.log
 pip-upgrade.log
+equities/data/raw/
+.pytest_cache/
