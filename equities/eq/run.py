@@ -105,9 +105,9 @@ def main():
         sys.exit(f"REFUSED ({run_id}): {msg}")
 
     # --- rule enforcement ---------------------------------------------------
-    dirty = bool(git("status", "--porcelain", "--", "equities"))
+    dirty = bool(git("status", "--porcelain", "--", "eq", "hypotheses", "splits.json", "RULES.md", "data/manifest.json"))
     if dirty and not a.allow_dirty:
-        sys.exit("working tree has uncommitted changes under equities/ (commit first, or --allow-dirty for a debug run)")
+        sys.exit("working tree has uncommitted changes to rules, code or data manifest (commit first, or --allow-dirty for a debug run)")
     note = HYP_DIR / meta["note"]
     if kind == "experiment" and not git("ls-files", "--", str(note)):
         refuse(f"pre-registration note {note.name} is not committed")
