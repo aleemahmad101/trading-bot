@@ -41,14 +41,18 @@ A strategy only ever sees data up to the end of the split being tested.
 ## Pass gates
 **Train (SPY), all must hold:**
 1. Sharpe beats SPY buy-and-hold by ≥ 0.10.
-2. Total return ≥ SPY held at the same average exposure (rest in T-bills).
+2. Total return > the 90th percentile of **random timing**: 1,000 copies of the strategy's own
+   weights, circularly shifted by a random offset (≥ 252 days) inside the split. Same exposure,
+   turnover and holding lengths; only the timing changes. *(Amended in E1.1.)*
 3. Block-bootstrap p-value (20-day blocks, one-sided, Sharpe difference > 0) < 0.10.
 4. Sharpe difference > 0 in at least 3 of 5 equal sub-periods.
-5. Gates 1 and 2 still hold at 5 bps costs.
+5. Gates 1 and 2 still hold at 5 bps costs (random timing re-run at 5 bps).
 6. Same rule on QQQ: Sharpe difference > 0.
-7. At least 10 entries.
+7. At least 10 risk-on cycles: times the weight rises above 0.5 from at or below it.
+   For 0/1 rules this equals the number of entries. *(Amended in E1.1.)*
 
-**Validation (SPY):** Sharpe difference > 0, return ≥ exposure-matched, and gate 6 on QQQ.
+**Validation (SPY):** Sharpe difference > 0, return > the median of random timing, and gate 6 on QQQ.
+*(Amended in E1.1; was: return ≥ exposure-matched.)*
 
 **Test (once):** report as is. A failure ends the strategy. No re-runs.
 
@@ -66,3 +70,22 @@ just as the crypto round did.
 ## Live
 No real money. A strategy that passes the locked test goes to **Alpaca paper trading for
 at least 3 months**, compared week by week with what the backtest predicts.
+
+## Amendment E1.1 (2026-12-02, after trials R-0001..R-0006)
+Two gates were badly designed. Both changes apply to trials from R-0007 on. Earlier trials keep
+their results under E1.0 and are not re-run; the ledger's `rules` column is empty for E1.0 rows.
+
+- **Gate 2.** "SPY held at the same average exposure" was too easy for strategies that are rarely
+  in the market: holding SPY 9% of the time with the rest in T-bills barely moves, so Q-003 and
+  Q-004 cleared it by a wide margin without showing their timing was skilful. Random timing of
+  the strategy's own weights is the fair comparison: same risk profile, only the timing differs.
+  SPY at the same exposure is still reported in each note.
+- **Gate 7.** "At least 10 entries" counted only moves up from zero, so Q-002 (a weight that
+  is rarely exactly 0) showed 1 entry. Risk-on cycles count a real de-risk/re-risk decision for
+  any rule. Q-002 failed three other gates, so no result would have changed.
+
+What would the E1.0 trials have shown under E1.1? Not computed on purpose, with one disclosed
+exception: a smoke test of the new runner code (uncommitted, run with `--allow-dirty`, its ledger row
+and note then removed) used Q-001 on train. Q-001 still failed (random-timing 90th percentile 165.3%
+vs its 107.8%; gates 1, 3, 4, 5 also failed), so nothing changed. The gate design was fixed before
+that run. Future smoke tests use the B-SPY baseline only.

@@ -27,7 +27,8 @@ PRIMARY, CHECK = "SPY", "QQQ"
 COLS = ["run_id", "run_at", "git_commit", "dirty", "data_hash", "kind", "hyp", "variation", "split",
         "cost_bps", "status", "entries", "exposure", "cagr", "sharpe", "maxdd", "bh_cagr", "bh_sharpe",
         "bh_maxdd", "matched_total", "total", "sharpe_diff", "p_boot", "subperiods_pos", "stress_ok",
-        "qqq_sharpe_diff", "dsr", "n_trials", "passed", "reason"]
+        "qqq_sharpe_diff", "dsr", "n_trials", "passed", "reason", "rules", "random_p90", "random_median", "risk_cycles"]
+RULES_VERSION = "E1.1"   # E1.0: gates as first frozen; E1.1 (2026-12-02): gates 2 and 7 replaced, see RULES.md
 
 
 def git(*args):
@@ -53,6 +54,16 @@ def ledger():
 
 def append(row):
     new = not LEDGER.exists()
+    if not new:
+        with LEDGER.open(newline="") as f:
+            r = csv.DictReader(f)
+            if r.fieldnames != COLS:          # schema grew: rewrite with new header, old rows unchanged
+                old = list(r)
+                with LEDGER.open("w", newline="") as g:
+                    w = csv.DictWriter(g, fieldnames=COLS)
+                    w.writeheader()
+                    w.writerows({k: o.get(k, "") for k in COLS} for o in old)
+    row = {**row, "rules": RULES_VERSION}
     with LEDGER.open("a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         if new:
@@ -72,7 +83,7 @@ def evaluate(mod, params, ticker, split):
     fn = lambda d: mod.target(d, **params)
     bad = engine.lookahead_check(fn, df, s["start"])
     w = fn(df)
-    out = {"lookahead_bad": bad}
+    out = {"lookahead_bad": bad, "df": df, "w": w, "start": s["start"]}
     for bps in (COST_BPS, STRESS_BPS):
         st = engine.returns(df, w, bps).loc[s["start"]:]
         bh = engine.returns(df, pd.Series(1.0, index=df.index), bps).loc[s["start"]:]
@@ -142,7 +153,11 @@ def main():
     s2, b2 = res[STRESS_BPS]
     m2, mb2 = engine.metrics(s2), engine.metrics(b2)
     mm2 = engine.metrics(res[("matched", STRESS_BPS)])
-    stress_ok = (m2["sharpe"] - mb2["sharpe"] >= 0.10) and (m2["total"] >= mm2["total"])
+    null2 = engine.random_timing(res["df"], res["w"], COST_BPS, res["start"])
+    null5 = engine.random_timing(res["df"], res["w"], STRESS_BPS, res["start"])
+    p90, p50, p90_5 = np.percentile(null2, 90), np.median(null2), np.percentile(null5, 90)
+    cycles = engine.risk_cycles(st["w"])
+    stress_ok = (m2["sharpe"] - mb2["sharpe"] >= 0.10) and (m2["total"] > p90_5)
     cq, bq = chk[COST_BPS]
     qdiff = engine.metrics(cq)["sharpe"] - engine.metrics(bq)["sharpe"]
 
@@ -157,15 +172,15 @@ def main():
         if a.split == "train":
             gates = {
                 "1 sharpe +0.10 vs buy-and-hold": sdiff >= 0.10,
-                "2 return >= exposure-matched": m["total"] >= mm["total"],
+                "2 return > 90th pct of random timing": m["total"] > p90,
                 "3 bootstrap p < 0.10": p < 0.10,
                 "4 better in >=3 of 5 sub-periods": sub >= 3,
                 "5 gates 1-2 hold at 5 bps": stress_ok,
                 "6 QQQ sharpe diff > 0": qdiff > 0,
-                "7 >= 10 entries": m["entries"] >= 10,
+                "7 >= 10 risk-on cycles (weight crosses above 0.5)": cycles >= 10,
             }
         else:
-            gates = {"sharpe diff > 0": sdiff > 0, "return >= exposure-matched": m["total"] >= mm["total"],
+            gates = {"sharpe diff > 0": sdiff > 0, "return > median of random timing": m["total"] > p50,
                      "QQQ sharpe diff > 0": qdiff > 0}
     passed = bool(gates) and all(gates.values()) and not dirty
 
@@ -174,7 +189,8 @@ def main():
            "sharpe": fmt(m["sharpe"]), "maxdd": fmt(m["maxdd"], True), "bh_cagr": fmt(mb["cagr"], True),
            "bh_sharpe": fmt(mb["sharpe"]), "bh_maxdd": fmt(mb["maxdd"], True), "matched_total": fmt(mm["total"], True),
            "total": fmt(m["total"], True), "sharpe_diff": fmt(sdiff), "p_boot": fmt(p), "subperiods_pos": sub,
-           "stress_ok": stress_ok, "qqq_sharpe_diff": fmt(qdiff), "dsr": fmt(dsr), "n_trials": n_trials, "passed": passed}
+           "stress_ok": stress_ok, "qqq_sharpe_diff": fmt(qdiff), "dsr": fmt(dsr), "n_trials": n_trials, "passed": passed,
+           "random_p90": fmt(p90, True), "random_median": fmt(p50, True), "risk_cycles": cycles}
     append(row)
 
     NOTES.mkdir(exist_ok=True)
@@ -189,7 +205,10 @@ def main():
              f"| max drawdown | {m['maxdd']:.1%} | {mb['maxdd']:.1%} | {mm['maxdd']:.1%} |",
              f"| volatility | {m['vol']:.1%} | {mb['vol']:.1%} | {mm['vol']:.1%} |",
              f"| avg exposure | {m['exposure']:.2f} | 1.00 | {m['exposure']:.2f} |", "",
-             f"- Entries {m['entries']}, turnover {m['turnover_yr']:.1f}x/yr",
+             f"- Entries {m['entries']}, risk-on cycles {cycles}, turnover {m['turnover_yr']:.1f}x/yr",
+             f"- Random timing (same weights, shifted, 1000 draws): median {p50:.1%}, 90th pct {p90:.1%}; "
+             f"strategy {m['total']:.1%}",
+             f"- Rules {RULES_VERSION}",
              f"- Sharpe diff {sdiff:+.3f}, bootstrap p {p:.3f}, better in {sub}/5 sub-periods",
              f"- At {STRESS_BPS:g} bps: Sharpe {m2['sharpe']:.3f} vs {mb2['sharpe']:.3f}; QQQ Sharpe diff {qdiff:+.3f}",
              f"- Deflated Sharpe {dsr:.3f} over {n_trials} experiment trial(s)", ""]

@@ -67,3 +67,20 @@ def test_bootstrap_p_detects_clear_edge_and_no_edge():
     same = engine.boot_p(b, b + rng.normal(0, 1e-6, n), cash)
     better = engine.boot_p(b * 0.5 + 0.0004, b, cash)
     assert 0.2 < same < 0.8 and better < 0.01
+
+
+def test_random_timing_keeps_exposure_and_ranks_oracle_high():
+    df = frame(2000, seed=5)
+    start = df.index[500]
+    nxt = (df["close"].shift(-1) / df["open"].shift(-1) - 1 > 0).astype(float)   # peeks: should beat random
+    null = engine.random_timing(df, nxt, 0, start, n=200)
+    real = (1 + engine.returns(df, nxt, 0)["r"].loc[start:]).prod() - 1
+    assert real > np.percentile(null, 99)
+    flat = pd.Series(0.3, index=df.index)
+    nf = engine.random_timing(df, flat, 0, start, n=20)
+    assert np.allclose(nf, nf[0])
+
+
+def test_risk_cycles():
+    w = pd.Series([0, 1, 1, 0, 0.6, 0.7, 0.4, 0.9, 0.2])
+    assert engine.risk_cycles(w) == 3

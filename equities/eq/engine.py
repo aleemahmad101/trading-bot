@@ -90,3 +90,29 @@ def lookahead_check(target_fn, df, eval_start, cuts=5):
         if not np.allclose(part.to_numpy(), full.loc[:cut].to_numpy(), atol=1e-9):
             bad.append(str(cut.date()))
     return bad
+
+
+def random_timing(df, w, cost_bps, start, n=1000, min_offset=252, seed=20261202):
+    """Total returns of `n` random-timing copies of the strategy over the window from `start`.
+
+    Each copy circularly shifts the strategy's own weights inside the window by a random offset
+    (at least `min_offset` days), keeping exposure, turnover and holding-period lengths identical:
+    only the timing changes. Returns a numpy array of total returns.
+    """
+    w = w.reindex(df.index).fillna(0.0)
+    start = pd.Timestamp(start)
+    pre, win = w[w.index < start], w[w.index >= start]
+    T = len(win)
+    rng = np.random.default_rng(seed)
+    offs = rng.integers(min_offset, T - min_offset, size=n)
+    out = np.empty(n)
+    for i, k in enumerate(offs):
+        shifted = pd.concat([pre, pd.Series(np.roll(win.to_numpy(), k), index=win.index)])
+        out[i] = (1 + returns(df, shifted, cost_bps)["r"].loc[start:]).prod() - 1
+    return out
+
+
+def risk_cycles(w, level=0.5):
+    """Times the weight rises above `level` from at or below it (= entries for 0/1 rules)."""
+    above = w > level
+    return int((above & ~above.shift(1, fill_value=False)).sum())
