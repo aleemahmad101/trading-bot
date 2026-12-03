@@ -23,7 +23,7 @@ def frame(n=1500):
     idx = pd.bdate_range("2001-01-02", periods=n)
     close = 100 * np.exp(np.cumsum(rng.normal(0.0003, 0.012, n)))
     return pd.DataFrame({"open": close, "high": close, "low": close, "close": close, "volume": 1.0,
-                         "cash": 0.0001, "vix": 20.0}, index=idx)
+                         "cash": 0.0001, "vix": 20.0, "spy_close": close}, index=idx)
 
 
 @pytest.mark.parametrize("path", MODS, ids=[p.stem for p in MODS])

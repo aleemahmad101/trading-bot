@@ -60,13 +60,16 @@ def _read(name):
 def load(ticker, end=None):
     """Price frame for `ticker` from data_start to `end` (inclusive), nothing later.
 
-    Columns: open high low close volume cash (daily T-bill return) vix (prior close known at t).
+    Columns: open high low close volume, cash (daily T-bill return), vix (VIX close on day t, settles
+    15 min after the equity close; fine because trades happen at the next open), spy_close (SPY close
+    on day t, so rules can use S&P signals while trading another ticker).
     """
     px = _read(ticker)
     px = px.loc[SPLITS["data_start"]:SPLITS["data_end"]]
     irx = _read("IRX")["close"].reindex(px.index).ffill().bfill()
     px["cash"] = irx / 100.0 / 252.0
     px["vix"] = _read("VIX")["close"].reindex(px.index).ffill()
+    px["spy_close"] = _read("SPY")["close"].reindex(px.index).ffill()
     if end is not None:
         px = px.loc[:end]
     return px
