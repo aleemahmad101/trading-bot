@@ -24,7 +24,7 @@ def report(sym):
     per_day = m1.groupby(day).size()
     close = m1["close"].groupby(day).last()
     daily = pd.read_csv(EQ_RAW / f"{sym}.csv", index_col="date", parse_dates=True)["close"]
-    both = pd.concat([close, daily], axis=1, keys=["alpaca", "yahoo"]).dropna()
+    both = pd.concat([close, daily], axis=1, keys=["alpaca", "yahoo"], sort=True).dropna()
     dev = (both["alpaca"] / both["yahoo"] - 1).abs() * 1e4
     rows = []
     for y, idx in per_day.groupby(per_day.index.year).groups.items():
