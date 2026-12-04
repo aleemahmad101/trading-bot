@@ -13,3 +13,5 @@ install.log
 pip-upgrade.log
 equities/data/raw/
 .pytest_cache/
+intraday/.env
+intraday/data/raw/
