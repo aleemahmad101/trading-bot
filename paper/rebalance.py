@@ -3,6 +3,7 @@
     python paper/rebalance.py              # dry run: shows holdings, drift and the orders it would place
     python paper/rebalance.py --execute    # places the orders in the paper account (market hours only)
     python paper/rebalance.py --execute --force   # rebalance to target even inside the band
+    python paper/rebalance.py --execute --queue   # market closed: queue buy-only orders for the next open
 
 Rule (config.json): hold the target weights; when any holding drifts `band` or more from its target
 (as a share of total equity, cash included), trade everything back to target. Sells go first, then buys
@@ -128,6 +129,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--execute", action="store_true", help="place paper orders (default: dry run)")
     ap.add_argument("--force", action="store_true", help="rebalance to target even inside the band")
+    ap.add_argument("--queue", action="store_true",
+                    help="if the market is closed, queue the orders for the next open (buy-only plans)")
     a = ap.parse_args()
 
     api = Alpaca(keys())
@@ -153,14 +156,17 @@ def main():
     done = []
     status = "dry-run"
     if a.execute and trades:
-        if not clock["is_open"]:
+        queue = not clock["is_open"] and a.queue and all(side == "buy" for _, side, _ in trades)
+        if not clock["is_open"] and not queue:
             status = "market-closed"
-            print(f"Market is closed (next open {clock['next_open']}); no orders placed.")
+            why = " (--queue only allowed when every trade is a buy)" if a.queue else ""
+            print(f"Market is closed (next open {clock['next_open']}); no orders placed{why}.")
         else:
-            status = "executed"
+            status = "queued" if queue else "executed"
+            spent = 0.0                     # queued buys do not reduce reported cash until they fill
             for s, side, usd in trades:
                 if side == "buy":
-                    cash = float(api.account()["cash"])
+                    cash = float(api.account()["cash"]) - (spent if queue else 0.0)
                     usd = min(usd, cash - CONFIG["cash_buffer"] * equity)
                     if usd < CONFIG["min_trade_usd"]:
                         print(f"  skip buy {s}: only ${cash:,.2f} cash")
@@ -174,7 +180,10 @@ def main():
                     if q < 1:
                         continue
                     o = api.order(s, side, qty=q)
-                o = wait_filled(api, o["id"])
+                if side == "buy":
+                    spent += usd
+                if not queue:
+                    o = wait_filled(api, o["id"])
                 print(f"  {side} {s}: {o['status']}, {o.get('filled_qty')} @ {o.get('filled_avg_price')}")
                 done.append(f"{side} {s} {o.get('filled_qty')}@{o.get('filled_avg_price')} {o['status']}")
     elif a.execute:

@@ -1,2 +1,4 @@
 run_at,status,equity,cash,w_SPY,w_SGOV,drift,orders
 2026-12-04T01:38:16+00:00,dry-run,100000.0,100000.0,0.0,0.0,0.6,
+2026-12-04T01:59:08+00:00,dry-run,100000.0,100000.0,0.0,0.0,0.6,
+2026-12-04T01:59:13+00:00,queued,100000.0,100000.0,0.0,0.0,0.6,buy SGOV 0@None accepted; buy SPY 0@None accepted

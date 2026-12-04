@@ -16,6 +16,7 @@ Keys are read from `paper/.env` or `intraday/.env` (both gitignored).
 .venv/bin/python paper/rebalance.py                      # dry run: holdings, drift, orders it would place
 .venv/bin/python paper/rebalance.py --execute            # place paper orders (market hours only)
 .venv/bin/python paper/rebalance.py --execute --force    # back to target even inside the band
+.venv/bin/python paper/rebalance.py --execute --queue    # market closed: queue buy-only orders for the next open
 ```
 Run it about once a week. Every run is appended to `data/journal.csv`.
 
