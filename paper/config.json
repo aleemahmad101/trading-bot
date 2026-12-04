@@ -1,0 +1,6 @@
+{
+  "targets": {"SPY": 0.60, "SGOV": 0.40},
+  "band": 0.05,
+  "min_trade_usd": 50,
+  "cash_buffer": 0.005
+}
