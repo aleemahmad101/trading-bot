@@ -1,7 +1,7 @@
 # Equities research (round E1): SPY/QQQ daily
 
 Same discipline as the crypto round (pre-registration, ledger, locked test), moved to a market
-with 27 years of data and ~0.02% costs. Rules: [`RULES.md`](RULES.md).
+with 27 years of data and ~0.02% costs. Rules: [`RULES.md`](RULES.md). Round E1 is closed: [`CONCLUSION_E1.md`](CONCLUSION_E1.md).
 
 ## Setup
 ```bash
