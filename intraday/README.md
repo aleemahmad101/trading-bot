@@ -1,6 +1,6 @@
 # Intraday research (round I1): FVG, IFVG and liquidity sweeps on SPY/QQQ
 
-Rules: [`RULES.md`](RULES.md). SPY and QQQ stand in for ES and NQ futures (regular session only).
+Rules: [`RULES.md`](RULES.md). Round I1 is closed: [`CONCLUSION_I1.md`](CONCLUSION_I1.md). SPY and QQQ stand in for ES and NQ futures (regular session only).
 
 ## Setup
 1. Create a free Alpaca account and a **paper trading** API key (dashboard → Paper → API keys).
