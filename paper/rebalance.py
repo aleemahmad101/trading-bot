@@ -91,6 +91,9 @@ class Alpaca:
     def get_order(self, oid):
         return self._req("GET", f"{TRADE_URL}/orders/{oid}")
 
+    def order_by_client_id(self, cid):
+        return self._req("GET", f"{TRADE_URL}/orders:by_client_order_id", params={"client_order_id": cid})
+
 
 def plan(equity, holdings, targets, band, min_trade, force=False):
     """Pure rebalancing logic. Returns (weights, drift, needed, trades); trades = [(sym, side, usd)].
@@ -134,9 +137,25 @@ def journal(row):
         w.writerow(row)
 
 
-def client_id(sym, side, usd, when):
-    """Same account state on the same day -> same id, so a resubmitted order is refused by Alpaca."""
-    return f"rb-{when:%Y%m%d}-{sym}-{side}-{round(usd * 100)}"
+def session_of(clock):
+    """The NYSE session an order is for: today's if the market is open, else the next one (ET date)."""
+    return (clock["timestamp"] if clock["is_open"] else clock["next_open"])[:10].replace("-", "")
+
+
+def client_id(sym, side, session):
+    """One id per symbol, side and session. Alpaca refuses a reused id, so however many runs, retries or
+    restarts try it, the broker accepts that order at most once. The amount is deliberately not part of
+    the id: two runs can size the same intended order differently. A second rebalance of the same symbol
+    and side in one session is therefore refused (journalled as `exists`)."""
+    return f"rb-{session}-{sym}-{side}"
+
+
+def find_order(api, cid):
+    """The broker's order for this client id, or None if the broker has none or cannot be reached."""
+    try:
+        return api.order_by_client_id(cid)
+    except Exception:                                   # noqa: BLE001 - any failure means "not confirmed"
+        return None
 
 
 def run(api, a):
@@ -176,7 +195,7 @@ def run(api, a):
                 print(f"Market is closed (next open {clock['next_open']}); no orders placed{why}.")
             else:
                 status = "queued" if queue else "executed"
-                now = datetime.now(timezone.utc)
+                session = session_of(clock)
                 spent = 0.0                     # queued buys do not reduce reported cash until they fill
                 for s, side, usd in trades:
                     if side == "buy":
@@ -186,7 +205,8 @@ def run(api, a):
                             print(f"  skip buy {s}: only ${cash:,.2f} cash")
                             done.append(f"skip buy {s} cash={cash:.2f}")
                             continue
-                    cid = client_id(s, side, usd, now)
+                    cid = client_id(s, side, session)
+                    note = ""
                     try:
                         if s in pos and side == "sell" and targets.get(s, 0) == 0:
                             o = api.order(s, side, qty=pos[s]["qty"], client_order_id=cid)   # close a non-target holding
@@ -197,11 +217,16 @@ def run(api, a):
                             if q < 1:
                                 continue
                             o = api.order(s, side, qty=q, client_order_id=cid)
-                    except RuntimeError as e:               # rejected at submission: record it, keep going
-                        print(f"  {side} {s}: ERROR {e}")
-                        done.append(f"{side} {s} error: {str(e)[:120]}")
-                        status = "errors"
-                        continue
+                    except Exception as e:                  # noqa: BLE001 - rejected, or reply lost
+                        o = find_order(api, cid)            # did the broker accept it anyway?
+                        if o is None:
+                            refused = "unresolved" if not isinstance(e, RuntimeError) else "error"
+                            print(f"  {side} {s}: {refused.upper()} {e}")
+                            done.append(f"{side} {s} {refused} cid={cid}: {str(e)[:120]}")
+                            status = "errors"
+                            continue
+                        note = " exists" if "422" in str(e) else " reconciled"
+                        usd = float(o.get("notional") or usd)
                     if side == "buy":
                         spent += usd
                     if not queue:
@@ -212,7 +237,7 @@ def run(api, a):
                     elif not ok and status != "errors":
                         status = "partial"              # still open (e.g. partly filled): the next run waits for it
                     print(f"  {side} {s}: {o['status']}, {o.get('filled_qty')} @ {o.get('filled_avg_price')}")
-                    done.append(f"{side} {s} {o.get('filled_qty')}@{o.get('filled_avg_price')} {o['status']} id={o['id']}")
+                    done.append(f"{side} {s} {o.get('filled_qty')}@{o.get('filled_avg_price')} {o['status']}{note} id={o['id']}")
         elif a.execute:
             status = "no-trade"
     finally:                                            # the journal is written even if an order call fails

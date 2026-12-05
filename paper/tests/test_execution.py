@@ -6,7 +6,6 @@ full rebalance-then-rerun cycle.
 import csv
 import sys
 from argparse import Namespace
-from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -80,9 +79,10 @@ def test_rejected_after_acceptance_marks_errors_and_skips_buy():
 
 
 def test_client_order_id_blocks_resubmission_of_same_order():
-    t = datetime(2026, 12, 7, 15, tzinfo=timezone.utc)
-    cid = rebalance.client_id("SPY", "sell", 6000.0, t)
-    assert cid == rebalance.client_id("SPY", "sell", 6000.0, t) == "rb-20261207-SPY-sell-600000"
+    cid = rebalance.client_id("SPY", "sell", "20261207")
+    assert cid == "rb-20261207-SPY-sell"
+    assert rebalance.session_of({"is_open": False, "next_open": "2026-12-07T09:30:00-05:00",
+                                 "timestamp": "2026-12-05T16:00:00-05:00"}) == "20261207"
     api = FakeAlpaca(0, drifted(), P)
     api.order("SPY", "sell", notional=6000.0, client_order_id=cid)
     with pytest.raises(RuntimeError, match="422"):
