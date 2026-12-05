@@ -1,0 +1,98 @@
+{
+ "study": "E-009 / H-015",
+ "split": "train",
+ "timerange": "20211110-20241110",
+ "commit": "8a2a865",
+ "usable_windows": 35,
+ "blocked_decision_times_per_window": 7,
+ "versions": {
+  "original": {
+   "total_trades": 302.0,
+   "profit_total_pct": 20.3,
+   "wallet_max_dd_pct": 39.03,
+   "wallet_sharpe": 0.356,
+   "time_in_market_pct": 84.9,
+   "avg_exposure_pct": 32.85,
+   "btc_matched_return_pct": 21.53,
+   "btc_matched_max_dd_pct": 31.23
+  },
+  "filtered": {
+   "total_trades": 298.0,
+   "profit_total_pct": 22.42,
+   "wallet_max_dd_pct": 39.39,
+   "wallet_sharpe": 0.374,
+   "time_in_market_pct": 84.63,
+   "avg_exposure_pct": 32.61,
+   "btc_matched_return_pct": 21.4,
+   "btc_matched_max_dd_pct": 31.03
+  },
+  "original_0.25": {
+   "total_trades": 302.0,
+   "profit_total_pct": 16.55,
+   "wallet_max_dd_pct": 39.71,
+   "wallet_sharpe": 0.324,
+   "time_in_market_pct": 84.9,
+   "avg_exposure_pct": 32.86,
+   "btc_matched_return_pct": 21.54,
+   "btc_matched_max_dd_pct": 31.24
+  },
+  "filtered_0.25": {
+   "total_trades": 298.0,
+   "profit_total_pct": 18.66,
+   "wallet_max_dd_pct": 39.95,
+   "wallet_sharpe": 0.343,
+   "time_in_market_pct": 84.63,
+   "avg_exposure_pct": 32.62,
+   "btc_matched_return_pct": 21.41,
+   "btc_matched_max_dd_pct": 31.04
+  }
+ },
+ "delta_pct_points": 2.12,
+ "delta_pct_points_0.25": 2.11,
+ "placebo": {
+  "n": 300,
+  "mean_delta": -0.844,
+  "p5": -4.353,
+  "p95": 1.906,
+  "p_value_one_sided": 0.0432
+ },
+ "attribution": {
+  "blocked_original_trades": 13,
+  "replacement_trades": 9,
+  "windows_with_effect": 6,
+  "sum_c_usdt": 105.97,
+  "sum_c_pct": 1.06,
+  "residual_pct_points": 1.06,
+  "unexplained_unmatched": {
+   "original_only": 0,
+   "filtered_only": 0
+  },
+  "bootstrap_95ci_usdt": [
+   -337.71,
+   760.47
+  ],
+  "bootstrap_p_sum<=0": 0.4168,
+  "largest_release": {
+   "release_utc": "2022-02-10T13:30:00Z",
+   "c_usdt": 265.75
+  },
+  "most_negative_release": {
+   "release_utc": "2024-05-15T12:30:00Z",
+   "c_usdt": -96.18
+  },
+  "sum_c_without_largest_usdt": -159.78
+ },
+ "exposure_removed_pct_points": 0.24,
+ "time_in_market_removed_pct_points": 0.27,
+ "gate": {
+  "1_delta_pos_and_placebo_p<=0.05": true,
+  "2_cluster_ci_low>0": false,
+  "3_survives_dropping_largest_release": false,
+  "4_higher_cost_delta_pos_and_profitable": true,
+  "5a_trades>=150": true,
+  "5b_profitable": true,
+  "5c_sharpe>btc_hold_0.367": true,
+  "5d_return>exposure_matched_btc": true
+ },
+ "verdict": "REJECT"
+}
