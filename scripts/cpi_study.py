@@ -137,6 +137,7 @@ def one_placebo(i, windows):
     try:
         wf = d / "w.json"
         wf.write_text(json.dumps(windows))
+        (d / "bt").mkdir()          # freqtrade treats a missing --backtest-directory as a file prefix
         cmd = [str(FT), "backtesting", "-c", str(CONFIG), "--userdir", str(ROOT / "user_data"),
                "-s", STRAT_F, "--timerange", TIMERANGE, "--fee", "0.0015", "--max-open-trades", "18",
                "--export", "trades", "--cache", "none", "--backtest-directory", str(d / "bt")]
