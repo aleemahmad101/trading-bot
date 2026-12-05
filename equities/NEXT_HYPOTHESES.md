@@ -1,5 +1,7 @@
 # Next stock hypotheses: shortlist and one unrun draft (2026-12-05)
 
+> **Update:** hypothesis 1 was pre-registered as E3-01 and scored once (R-0009): **FAIL** on the concentration gate. See [`CONCLUSION_E3.md`](CONCLUSION_E3.md).
+
 Written after E2 (Q-004 failed out of sample). Nothing here has been run, and **this file is not a
 pre-registration**. A test needs its own committed note and rule, and the user's approval, first.
 

@@ -57,6 +57,8 @@ def main():
                                ("spy60_equity", "SPY 60 / T-bills 40", RED, 1.0)]:
         ax.plot(d.index, d[col], color=colr, lw=lw, label=lab)
     ax.set_yscale("log")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.1f}"))
+    ax.yaxis.set_minor_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.1f}"))
     style(ax, f"ALIGNED EQUITY  (5 bps, from 1.0 on 2005-09-01)  verdict: {res['verdict']}")
     ax.legend(loc="upper left", fontsize=8)
     save(f, ax, "equity.png")
@@ -82,10 +84,10 @@ def main():
     save(f, ax, "exposure.png")
 
     f, ax = fig()
-    t = d[d["overlay_traded"] > 0]
-    tf = d.loc[t.index, "fixed_traded"]
-    ax.bar(t.index, t["overlay_traded"], width=20, color=CYAN, label="overlay traded weight (switches + drift)")
-    ax.bar(t.index, tf, width=20, color=AMBER, alpha=0.8, label="fixed 25×4 (drift only)")
+    t = d[(d["overlay_traded"] > 0) | (d["fixed_traded"] > 0)]
+    off = pd.Timedelta(days=6)
+    ax.bar(t.index - off, t["fixed_traded"], width=11, color=AMBER, alpha=0.85, label="fixed 25×4 (entry, then drift only)")
+    ax.bar(t.index + off, t["overlay_traded"], width=11, color=CYAN, label="overlay traded weight (switches + drift)")
     ax2 = ax.twinx()
     drag5 = (t["overlay_traded"] * 5e-4).cumsum()
     ax2.plot(t.index, drag5, color=GREEN, lw=1.2, label="cumulative cost drag at 5 bps")

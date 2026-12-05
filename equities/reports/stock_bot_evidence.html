@@ -138,58 +138,57 @@
   </section>
 
   <section class="panel">
-    <h2>RESEARCH / E3-01 MULTI-ASSET TREND OVERLAY <span class="tag pend" style="margin-left:10px">PENDING: NOT SCORED</span></h2>
-    <div class="sub">draft <code>equities/E3_PREREG.md</code> &nbsp;/&nbsp; first judgment 2005-09-01 → 2014-12-31 &nbsp;/&nbsp; 5 bps, stress 10 bps</div>
+    <h2>RESEARCH / E3-01 MULTI-ASSET TREND OVERLAY <span class="tag blk" style="margin-left:10px">SCORED ONCE: FAIL</span></h2>
+    <div class="sub">R-0009 &nbsp;/&nbsp; pre-registered f0d6848, data 2837b09 &nbsp;/&nbsp; 2005-09-01 → 2014-12-31 &nbsp;/&nbsp; 5 bps, stress 10 bps &nbsp;/&nbsp; 112 months, 51 switches</div>
     <div class="side">
       <table>
-        <thead><tr><th>FROZEN ITEM</th><th>PROPOSED</th></tr></thead>
+        <thead><tr><th></th><th class="num">NET</th><th class="num">SHARPE</th><th class="num">MAX DD</th><th class="num">EXPOSURE</th></tr></thead>
         <tbody>
-          <tr><td>Sleeves</td><td>SPY, EFA, IEF, GLD at 25%; a sleeve below its average goes to T-bills</td></tr>
-          <tr><td>Average / equality</td><td>10 month-end adjusted closes, including the current one; close ≤ average → T-bills</td></tr>
-          <tr><td>Fill / rebalance</td><td>Next session's open; all sleeves reset to 25% monthly; drift in between</td></tr>
-          <tr><td>Primary metric</td><td>Sharpe, overlay − fixed 25×4, at 5 bps</td></tr>
-          <tr><td>Gates</td><td>Sharpe &gt; fixed; max DD ≤ ⅔ of fixed; return &gt; 90th pct of random timing; 1 and 3 hold at 10 bps; 1 holds without the best year</td></tr>
-          <tr><td>Random timing</td><td>Joint circular shift of the 4×112 month-signal matrix, 1,000 draws; keeps exposure, switches, run lengths, cross-sleeve pattern</td></tr>
-          <tr><td>Exposure-matched mix</td><td>Ex-post diagnostic only, not a gate</td></tr>
-          <tr><td>Minimum evidence</td><td>≥ 30 switches, 112 months, full sessions for 4 ETFs + ^IRX, lookahead check, no row after 2014-12-31</td></tr>
+          <tr><td class="mono">Overlay</td><td class="num">+103.4%</td><td class="num">0.802</td><td class="num">−11.1%</td><td class="num">74%</td></tr>
+          <tr><td class="mono">Fixed 25×4</td><td class="num">+102.5%</td><td class="num">0.571</td><td class="num">−30.0%</td><td class="num">100%</td></tr>
+          <tr><td class="mono">74% ETF / T-bills <span class="muted small">(ex-post)</span></td><td class="num">+75.4%</td><td class="num">0.569</td><td class="num">−22.8%</td><td class="num">74%</td></tr>
+          <tr><td class="mono">SPY 60 / T-bills 40</td><td class="num">+65.4%</td><td class="num">0.397</td><td class="num">−36.9%</td><td class="num">60%</td></tr>
         </tbody>
       </table>
       <div>
-        <div class="amber">Gaps before a fair test</div>
-        <ol class="small" style="padding-left:18px;margin:10px 0">
-          <li>No multi-asset engine yet (monthly resets, drift, costs on drift trades).</li>
-          <li><code>eq.data fetch</code> writes data through 2026-11-30; needs a 2014-12-31 cap.</li>
-          <li>SPY 2005–2014 already read by 7 E1 trials.</li>
-          <li>One crisis (2008) likely decides the drawdown gate.</li>
-          <li>Round size and stop rule for E3 need approval.</li>
-        </ol>
-        <p class="small muted">Coverage: first sessions EFA 2001-08-27, IEF 2002-07-30, GLD 2004-11-18 (launch slices only). No EFA, IEF or GLD price in the window has been read.</p>
+        <div class="fail">FAILED GATE 5 (CONCENTRATION)</div>
+        <table class="small" style="margin-top:8px">
+          <tbody>
+            <tr><td>1 Sharpe &gt; fixed</td><td class="num" style="color:var(--green)">+0.232</td></tr>
+            <tr><td>2 Max DD ≤ ⅔ of fixed</td><td class="num" style="color:var(--green)">0.37×</td></tr>
+            <tr><td>3 &gt; 90th pct random timing</td><td class="num" style="color:var(--green)">96th pct</td></tr>
+            <tr><td>4 holds at 10 bps</td><td class="num" style="color:var(--green)">0.793 vs 0.569</td></tr>
+            <tr><td>5 gate 1 without best year (2008)</td><td class="num" style="color:var(--red)">−0.093</td></tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin:10px 0 0">2008: +4.3% vs −15.8%. It trailed in 8 of the other 9 calendar years. Bootstrap p 0.18. E3-01 closed; validation and locked windows unopened.</p>
       </div>
     </div>
-    <div class="plots">
-      <div class="plot"><b>ALIGNED EQUITY</b><span class="small muted">Overlay, fixed 25×4, exposure-matched, SPY 60/40; log axis from 1.0 at 2005-09-01; 5–95% random-timing band</span><span class="ph">after scoring</span></div>
-      <div class="plot"><b>DRAWDOWN</b><span class="small muted">Underwater curves, overlay vs fixed, shared axis, max DD of each marked</span><span class="ph">after scoring</span></div>
-      <div class="plot"><b>EXPOSURE</b><span class="small muted">Stacked sleeves invested (0–4 × 25%), average x̄ as a line</span><span class="ph">after scoring</span></div>
-      <div class="plot"><b>TURNOVER</b><span class="small muted">Monthly traded weight, switches vs drift; 5 and 10 bps cost drag</span><span class="ph">after scoring</span></div>
+    <div class="plots" style="grid-template-columns:1fr 1fr">
+      <div class="plot" style="min-height:0"><b>ALIGNED EQUITY</b><img src="e3/equity.png" alt="Aligned equity" style="width:100%"></div>
+      <div class="plot" style="min-height:0"><b>DRAWDOWN</b><img src="e3/drawdown.png" alt="Drawdown" style="width:100%"></div>
+      <div class="plot" style="min-height:0"><b>EXPOSURE</b><img src="e3/exposure.png" alt="Exposure" style="width:100%"></div>
+      <div class="plot" style="min-height:0"><b>TURNOVER</b><img src="e3/turnover.png" alt="Turnover" style="width:100%"></div>
     </div>
   </section>
 
   <section class="panel">
     <h2>RERUN</h2>
     <pre>.venv/bin/python -m pytest -q paper/tests                 # 22 passed
-cd equities &amp;&amp; ../.venv/bin/python -m pytest -q tests     # 25 passed
+cd equities &amp;&amp; ../.venv/bin/python -m pytest -q tests     # 37 passed
+../.venv-ft/bin/python -I eq/e3_plots.py                     # E3 plots from data/E3_daily.csv (run from equities/)
 .venv/bin/python paper/rebalance.py                        # dry plan (read-only)
 .venv/bin/python paper/compare.py                          # paper vs simulated 60/40 (read-only)</pre>
   </section>
 
   <section class="panel decision">
-    <h2>DECISION NEEDED BEFORE SCORING E3-01</h2>
-    <p style="margin:8px 0 0">Approve the E3-01 draft as written: first judgment <b>2005-09-01 → 2014-12-31</b>, a round of one
-      hypothesis with no variations, and building a multi-asset engine plus a 2014-capped data fetch, committed
-      together with the frozen pre-registration before any scored run. Or pause stock-signal research.</p>
+    <h2>WHERE THIS LEAVES STOCK-SIGNAL RESEARCH</h2>
+    <p style="margin:8px 0 0">E3-01 passed performance, timing and cost gates but rests on a single year (2008), so it failed as
+      pre-registered. Ten distinct stock ideas, zero survivors. The fixed allocation in the paper account remains the
+      approach that holds up; any further signal research needs a new mechanism and a new written decision.</p>
   </section>
 
-  <footer>Source: trial ledger R-0008, data/E2_result.json, Alpaca paper account activities (read-only), paper/AUDIT.md, paper/tests replays. Proposed study metrics are intentionally unfilled.</footer>
+  <footer>Source: trial ledger R-0008, data/E2_result.json, Alpaca paper account activities (read-only), paper/AUDIT.md, paper/tests replays. E3 figures from data/E3_result.json (R-0009).</footer>
 </main>
 </body>
 </html>
