@@ -12,15 +12,19 @@ Example:
   .venv/Scripts/python -I scripts/bt.py --kind baseline --id B-BTC-HOLD --strategy BuyAndHold \
       --split train --pairs BTC/USDT --max-open-trades 1 --reason "BTC buy-and-hold baseline"
 """
-import argparse, csv, datetime as dt, io, json, subprocess, sys, zipfile
+import argparse, csv, datetime as dt, io, json, os, subprocess, sys, zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from exposure import exposure_metrics, illiquid_flag  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-VAULT = Path.home() / "Documents" / "Trading Research"
-FT = ROOT / ".venv" / "Scripts" / "freqtrade.exe"
+# Vault and freqtrade locations differ by machine: env overrides, then the original Windows layout,
+# then the freqtrade installed next to the running interpreter (e.g. .venv-ft/bin/freqtrade on macOS).
+VAULT = Path(os.environ.get("TRADING_VAULT", Path.home() / "Documents" / "Trading Research"))
+_FT_CANDIDATES = [os.environ.get("FREQTRADE_BIN"), ROOT / ".venv" / "Scripts" / "freqtrade.exe",
+                  Path(sys.executable).parent / "freqtrade"]
+FT = next((Path(c) for c in _FT_CANDIDATES if c and Path(c).exists()), ROOT / ".venv" / "Scripts" / "freqtrade.exe")
 CONFIG = ROOT / "user_data" / "config.json"
 LEDGER = ROOT / "data" / "trial_ledger.csv"
 RESULTS = ROOT / "user_data" / "backtest_results"

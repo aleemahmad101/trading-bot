@@ -16,3 +16,4 @@ equities/data/raw/
 intraday/.env
 intraday/data/raw/
 paper/.env
+.venv-ft/
