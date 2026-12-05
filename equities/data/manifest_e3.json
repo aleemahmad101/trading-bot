@@ -1,0 +1,38 @@
+{
+  "fetched_at": "2026-12-05T22:06:42+00:00",
+  "source": "yfinance auto_adjust=True",
+  "start": "2004-01-01",
+  "end": "2014-12-31",
+  "files": {
+    "SPY": {
+      "sha256": "4f6acdf596224ca6cc3a66a104cc0d5f4d0c8d133f6d92405d649596402bbbd9",
+      "rows": 2769,
+      "first": "2004-01-02",
+      "last": "2014-12-31"
+    },
+    "EFA": {
+      "sha256": "3c0ee7b7429ba240b6f4be9e8bf1446d9d2ec470d9daa16d0a63812a7e7ed1af",
+      "rows": 2769,
+      "first": "2004-01-02",
+      "last": "2014-12-31"
+    },
+    "IEF": {
+      "sha256": "b003a020d50681d5ea2b5c05c67b2cf9e84297afece74cc1813dc284e8e8d382",
+      "rows": 2769,
+      "first": "2004-01-02",
+      "last": "2014-12-31"
+    },
+    "GLD": {
+      "sha256": "1d44ef125ce6d9187b80209837d63c7fdfd9ab9921a9946bcc39cda416d8f204",
+      "rows": 2547,
+      "first": "2004-11-18",
+      "last": "2014-12-31"
+    },
+    "IRX": {
+      "sha256": "12694a6a7f7d9051efb5fc427c930ca2811bb74d2ca2b8caf3e6100347749821",
+      "rows": 2765,
+      "first": "2004-01-02",
+      "last": "2014-12-31"
+    }
+  }
+}
