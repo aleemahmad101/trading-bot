@@ -1,0 +1,8 @@
+{
+  "_comment": "Frozen 2026-12-02 before any equity backtest ran. Common range starts when QQQ began trading. Dates inclusive.",
+  "data_start": "1999-03-10",
+  "data_end": "2026-11-30",
+  "train":      {"start": "1999-03-10", "end": "2014-12-31"},
+  "validation": {"start": "2015-01-01", "end": "2020-12-31"},
+  "test":       {"start": "2021-01-01", "end": "2026-11-30", "locked": true}
+}
