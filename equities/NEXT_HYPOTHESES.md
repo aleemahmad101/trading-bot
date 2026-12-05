@@ -7,7 +7,9 @@ pre-registration**. A test needs its own committed note and rule, and the user's
 - **SPY daily timing (E1, E2):**
   - trend, volatility targeting, turn of month, RSI(2) pullback, variance risk premium, opex week.
   - The lower drawdowns mostly came from holding less SPY, which a fixed SPY/T-bill mix does for free.
-  - The one near miss (Q-004) failed on new data.
+  - The one near miss (Q-004) failed its pre-registered gates on new data (E2). It did beat its
+    exposure-matched SPY/T-bill mix on raw return (+20.0% vs +14.7%), but lost to SPY on Sharpe (0.349 vs
+    0.692), sat at the 72nd percentile of random timing, and failed 5 of 6 gates. It stays closed.
 - **Intraday SPY/QQQ setups (I1):** real but below a round-trip cost.
 - **Crypto:**
   - Trend (H-001) tracked exposure-matched BTC, with alt-coin beta.
@@ -15,7 +17,8 @@ pre-registration**. A test needs its own committed note and rule, and the user's
   - A CPI blackout (H-015) rested on one release.
 
 **Recommendation: pause single-ETF SPY timing signals.** Seven rules on two windows found nothing that
-beats holding SPY with T-bills at the same exposure. Another SPY indicator is unlikely to change that. If one
+passes its gates. Q-004 beat the same-exposure SPY/T-bill mix on raw return in E2, but not SPY's Sharpe or
+random timing. Another SPY indicator is unlikely to change that. If one
 more stock experiment is run, it should change *what is being timed* (several asset classes) and be judged
 against the static allocation actually held, not against SPY.
 
@@ -74,7 +77,7 @@ For hypothesis 1 only. To be turned into a committed pre-registration if, and on
 | Primary metric | Sharpe difference vs the static 25×4 portfolio (rebalanced monthly, same costs) |
 | Gates (all) | Sharpe difference > 0; max drawdown ≤ ⅔ of static; return > 90th pct of random timing (each sleeve's signal shifted by one random offset ≥ 12 months); holds at 10 bps; ≥ 30 sleeve switches in the window |
 | Also reported | Static 4-asset mix at the same average exposure; SPY 60 / T-bills 40 (the paper allocation); bootstrap interval; results by year and by sleeve |
-| First judgment | **2005-01-01 → 2014-12-31.** EFA, IEF and GLD have never been read here; SPY's 1999-2014 path has (7 trials) |
+| First judgment | **2005-09-01 → 2014-12-31** (corrected from 2005-01-01: GLD launched 2004-11-18 and needs 10 month-ends; see [`E3_PREREG_DRAFT.md`](E3_PREREG_DRAFT.md)). EFA, IEF and GLD have never been read here; SPY's 1999-2014 path has (7 trials) |
 | Then | 2015-01-01 → 2020-12-31 only after a pass (SPY's path there is known from E2: disclose) |
 | Locked | 2021-01-01 → 2026-11-30, untouched, once only, after a validation pass and a written decision |
 | Stop rule | One rule, no variations. A fail ends the multi-asset trend line here |

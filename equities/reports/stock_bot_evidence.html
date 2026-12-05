@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock bot research desk: evidence 2026-12-05</title>
+<style>
+  :root {
+    --bg: #10151c; --panel: #161f29; --line: #2a3848; --text: #e8eef4; --muted: #9aa8b6;
+    --cyan: #6fd3e3; --red: #ff8f8f; --amber: #ffc56b; --green: #8fdca4;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
+  main { max-width: 1180px; margin: 0 auto; padding: 48px 40px 64px; }
+  h1 { font-size: 44px; margin: 0 0 10px; letter-spacing: 0.2px; }
+  .crumbs { font-family: var(--mono); color: var(--muted); font-size: 16px; margin-bottom: 36px; }
+  .crumbs span { margin: 0 14px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 26px 30px; margin-bottom: 26px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .grid2 .panel { margin-bottom: 0; }
+  h2 { font-family: var(--mono); color: var(--cyan); font-size: 20px; margin: 0 0 6px; letter-spacing: 0.5px; }
+  h3 { color: var(--cyan); font-size: 19px; margin: 0 0 14px; }
+  .sub { font-family: var(--mono); color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { font-family: var(--mono); font-weight: 500; color: var(--muted); font-size: 12px; text-align: left;
+       padding: 6px 10px 8px 0; border-bottom: 1px solid var(--line); letter-spacing: 0.4px; }
+  td { padding: 8px 10px 8px 0; border-bottom: 1px solid #1f2a36; vertical-align: top; }
+  td.num, th.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+  td.mono { font-family: var(--mono); white-space: nowrap; }
+  .tag { font-family: var(--mono); font-size: 11px; padding: 2px 7px; border: 1px solid; white-space: nowrap; }
+  .obs { color: var(--green); border-color: #3e6b4c; }
+  .rep { color: var(--cyan); border-color: #2f6470; }
+  .blk { color: var(--red); border-color: #7a3b3b; }
+  .pend { color: var(--amber); border-color: #7a6030; }
+  .fail { color: var(--red); font-family: var(--mono); font-weight: 600; letter-spacing: 0.4px; }
+  .amber { color: var(--amber); font-weight: 600; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .side { display: grid; grid-template-columns: 1.6fr 1fr; gap: 34px; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 150px 1fr auto; gap: 14px; padding: 9px 0;
+                 border-bottom: 1px solid #1f2a36; font-size: 14px; }
+  .timeline .t { font-family: var(--mono); color: var(--muted); font-size: 13px; }
+  .plots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .plot { border: 1px dashed var(--line); padding: 14px; min-height: 150px; display: flex; flex-direction: column; }
+  .plot b { font-family: var(--mono); color: var(--cyan); font-size: 13px; margin-bottom: 8px; }
+  .plot .ph { margin-top: auto; font-family: var(--mono); font-size: 11px; color: var(--amber); }
+  .decision { border-color: #7a6030; }
+  .decision h2 { color: var(--amber); }
+  code { font-family: var(--mono); font-size: 13px; color: #cfe3ef; }
+  pre { font-family: var(--mono); font-size: 13px; background: #0d1218; border: 1px solid var(--line); padding: 12px 14px;
+        overflow-x: auto; margin: 8px 0 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 30px; }
+  @media (max-width: 900px) { .grid2, .side { grid-template-columns: 1fr; } .plots { grid-template-columns: 1fr 1fr; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stock bot research desk</h1>
+  <div class="crumbs">R-0008 evidence<span>/</span>paper execution<span>/</span>proposed next study</div>
+
+  <section class="panel">
+    <h2>Q-004 FOLLOW-UP (E2, RECORDED)</h2>
+    <div class="sub">2015-01-02 → 2020-12-31 &nbsp;/&nbsp; 2 bps per side &nbsp;/&nbsp; 48 Q-004 entries &nbsp;/&nbsp; run R-0008, pre-registered ae20d01</div>
+    <div class="side">
+      <table>
+        <thead><tr><th></th><th class="num">NET</th><th class="num">SHARPE</th><th class="num">MAX DD</th><th class="num">EXPOSURE</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Q-004</td><td class="num">+20.0%</td><td class="num">0.349</td><td class="num">−8.7%</td><td class="num">11.0%</td></tr>
+          <tr><td class="mono">SPY</td><td class="num">+104.5%</td><td class="num">0.692</td><td class="num">−33.7%</td><td class="num">100%</td></tr>
+          <tr><td class="mono">11% SPY / T-bills <span class="muted small">(same exposure)</span></td><td class="num">+14.7%</td><td class="num">0.689</td><td class="num">−4.1%</td><td class="num">11.0%</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <div class="fail">FAILED PRESET GATES (5 OF 6)</div>
+        <p class="small" style="margin:10px 0">Q-004 <b>beat its exposure-matched mix on raw return</b> (+20.0% vs +14.7%, the one gate it passed),
+          but lost to SPY on Sharpe (−0.343, bootstrap p 0.80), sat at the 72nd percentile of random timing,
+          and failed at 5 bps, on QQQ (−0.727) and in 2 of 3 two-year blocks.</p>
+        <p class="small" style="margin:10px 0">Best 5 of 48 trades: 95% of summed trade log-return.</p>
+        <p class="small muted" style="margin:14px 0 0">Q-004 closed. 2021–2026 locked period unopened.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h3>PAPER &nbsp;/&nbsp; Order timeline (live 60/40 account)</h3>
+      <ul class="timeline">
+        <li><span class="t">2026-12-03</span><span>$100,000 paper deposit</span><span class="tag obs">broker</span></li>
+        <li><span class="t">12-04 01:59 UTC</span><span>Run queues 2 buys while the market is closed: SGOV $40,000, SPY $59,500 (cash less the 0.5% buffer)</span><span class="tag obs">broker</span></li>
+        <li><span class="t">12-04 09:00 UTC</span><span>Broker routes both (<code>submitted_at</code>)</span><span class="tag obs">broker</span></li>
+        <li><span class="t">12-04 14:31:03</span><span>SGOV c59487e6… filled 398.128695132 @ $100.47</span><span class="tag obs">broker</span></li>
+        <li><span class="t">12-04 14:31:36</span><span>SPY 59f45aec… filled 81.054926641 @ $734.07</span><span class="tag obs">broker</span></li>
+        <li><span class="t">12-04</span><span>Fee −$0.01. Rebuilt cash ($500.01) and shares match the broker exactly</span><span class="tag obs">broker</span></li>
+        <li><span class="t">12-05 21:21 UTC</span><span>Dry plan: SPY 59.30%, SGOV 40.19%, drift 0.70 pt &lt; 5 → no orders</span><span class="tag obs">broker</span></li>
+        <li><span class="t">12-05 (2nd pass)</span><span>Controlled sell→buy rebalance: no scratch account, market closed</span><span class="tag blk">blocked</span></li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h3>PAPER &nbsp;/&nbsp; vs simulated 60/40</h3>
+      <div class="sub">$100k at the 12-04 IEX open, exact 60/40, same 5-pt band at closes, no costs</div>
+      <table>
+        <tbody>
+          <tr><td>Paper vs benchmark (IEX close)</td><td class="num">$99,520.96 vs $99,507.58</td></tr>
+          <tr><td>Gap</td><td class="num">+$13.37</td></tr>
+          <tr><td>&nbsp;&nbsp;execution (SPY 1.91 bps under the open)</td><td class="num">+$9.26</td></tr>
+          <tr><td>&nbsp;&nbsp;cash and sizing ($500 buffer sat out −0.82%)</td><td class="num">+$4.11</td></tr>
+          <tr><td>&nbsp;&nbsp;rebalance timing and other</td><td class="num">$0.00</td></tr>
+          <tr><td>Drift / residual cash / dividends</td><td class="num">0.69 pt / $500.01 / none</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted">One session is an execution check, not a return comparison.</p>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:26px">
+    <h2>PAPER CHECKS</h2>
+    <div class="sub"><span class="tag obs">broker-observed</span> &nbsp; <span class="tag rep">replay-verified</span> &nbsp; <span class="tag blk">blocked</span> &nbsp; replay = <code>paper/tests/fake_alpaca.py</code>, deterministic</div>
+    <table>
+      <thead><tr><th>CHECK</th><th>RESULT</th><th>STATUS</th></tr></thead>
+      <tbody>
+        <tr><td>Queued buys → fills → positions → cash → journal</td><td>Order ids, fills and cash reconcile to the cent</td><td><span class="tag obs">broker-observed</span></td></tr>
+        <tr><td>Buys sized from confirmed cash</td><td>SPY got $59,500, not $60,000 (cash after SGOV, less the buffer)</td><td><span class="tag obs">broker-observed</span></td></tr>
+        <tr><td>Second run while an order is open</td><td>Fixed in d9d7ca4. Before: duplicates, cash −$99,000. Now: <code>open-orders</code>, nothing placed</td><td><span class="tag rep">replay-verified</span></td></tr>
+        <tr><td>Two runs both see no open orders before either submits</td><td><b>Failed on d9d7ca4:</b> SPY accepted twice, cash −$59,500. Fixed: one id per symbol, side and session; each accepted once</td><td><span class="tag rep">replay-verified</span></td></tr>
+        <tr><td>Broker accepts, client times out before the id arrives</td><td><b>Failed on d9d7ca4:</b> exception, later orders lost. Fixed: lookup by client id → <code>reconciled</code>, or <code>unresolved</code> in the journal</td><td><span class="tag rep">replay-verified</span></td></tr>
+        <tr><td>Restart after a lost reply (queued original)</td><td>The open-order check holds it; the original is accepted once</td><td><span class="tag rep">replay-verified</span></td></tr>
+        <tr><td>Partial sell fill</td><td>Status <code>partial</code>; buy sized from the cash actually received ($2,500)</td><td><span class="tag rep">replay-verified</span></td></tr>
+        <tr><td>Order rejected (at submission / after acceptance)</td><td>Journal written, status <code>errors</code>, no buy without the sale's cash</td><td><span class="tag rep">replay-verified</span></td></tr>
+        <tr><td>Controlled sell→buy rebalance, then rerun</td><td>The only paper keys are the live 60/40 account (left untouched); market closed until 12-07 09:30 ET</td><td><span class="tag blk">blocked</span></td></tr>
+        <tr><td>Alpaca's own response to a reused <code>client_order_id</code>; listing of queued orders; a real partial fill</td><td>Needs a scratch account in market hours</td><td><span class="tag blk">blocked</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>RESEARCH / E3-01 MULTI-ASSET TREND OVERLAY <span class="tag pend" style="margin-left:10px">PENDING: NOT SCORED</span></h2>
+    <div class="sub">draft <code>equities/E3_PREREG_DRAFT.md</code> &nbsp;/&nbsp; first judgment 2005-09-01 → 2014-12-31 &nbsp;/&nbsp; 5 bps, stress 10 bps</div>
+    <div class="side">
+      <table>
+        <thead><tr><th>FROZEN ITEM</th><th>PROPOSED</th></tr></thead>
+        <tbody>
+          <tr><td>Sleeves</td><td>SPY, EFA, IEF, GLD at 25%; a sleeve below its average goes to T-bills</td></tr>
+          <tr><td>Average / equality</td><td>10 month-end adjusted closes, including the current one; close ≤ average → T-bills</td></tr>
+          <tr><td>Fill / rebalance</td><td>Next session's open; all sleeves reset to 25% monthly; drift in between</td></tr>
+          <tr><td>Primary metric</td><td>Sharpe, overlay − fixed 25×4, at 5 bps</td></tr>
+          <tr><td>Gates</td><td>Sharpe &gt; fixed; max DD ≤ ⅔ of fixed; return &gt; 90th pct of random timing; 1 and 3 hold at 10 bps; 1 holds without the best year</td></tr>
+          <tr><td>Random timing</td><td>Joint circular shift of the 4×112 month-signal matrix, 1,000 draws; keeps exposure, switches, run lengths, cross-sleeve pattern</td></tr>
+          <tr><td>Exposure-matched mix</td><td>Ex-post diagnostic only, not a gate</td></tr>
+          <tr><td>Minimum evidence</td><td>≥ 30 switches, 112 months, full sessions for 4 ETFs + ^IRX, lookahead check, no row after 2014-12-31</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <div class="amber">Gaps before a fair test</div>
+        <ol class="small" style="padding-left:18px;margin:10px 0">
+          <li>No multi-asset engine yet (monthly resets, drift, costs on drift trades).</li>
+          <li><code>eq.data fetch</code> writes data through 2026-11-30; needs a 2014-12-31 cap.</li>
+          <li>SPY 2005–2014 already read by 7 E1 trials.</li>
+          <li>One crisis (2008) likely decides the drawdown gate.</li>
+          <li>Round size and stop rule for E3 need approval.</li>
+        </ol>
+        <p class="small muted">Coverage: first sessions EFA 2001-08-27, IEF 2002-07-30, GLD 2004-11-18 (launch slices only). No EFA, IEF or GLD price in the window has been read.</p>
+      </div>
+    </div>
+    <div class="plots">
+      <div class="plot"><b>ALIGNED EQUITY</b><span class="small muted">Overlay, fixed 25×4, exposure-matched, SPY 60/40; log axis from 1.0 at 2005-09-01; 5–95% random-timing band</span><span class="ph">after scoring</span></div>
+      <div class="plot"><b>DRAWDOWN</b><span class="small muted">Underwater curves, overlay vs fixed, shared axis, max DD of each marked</span><span class="ph">after scoring</span></div>
+      <div class="plot"><b>EXPOSURE</b><span class="small muted">Stacked sleeves invested (0–4 × 25%), average x̄ as a line</span><span class="ph">after scoring</span></div>
+      <div class="plot"><b>TURNOVER</b><span class="small muted">Monthly traded weight, switches vs drift; 5 and 10 bps cost drag</span><span class="ph">after scoring</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>RERUN</h2>
+    <pre>.venv/bin/python -m pytest -q paper/tests                 # 22 passed
+cd equities &amp;&amp; ../.venv/bin/python -m pytest -q tests     # 25 passed
+.venv/bin/python paper/rebalance.py                        # dry plan (read-only)
+.venv/bin/python paper/compare.py                          # paper vs simulated 60/40 (read-only)</pre>
+  </section>
+
+  <section class="panel decision">
+    <h2>DECISION NEEDED BEFORE SCORING E3-01</h2>
+    <p style="margin:8px 0 0">Approve the E3-01 draft as written: first judgment <b>2005-09-01 → 2014-12-31</b>, a round of one
+      hypothesis with no variations, and building a multi-asset engine plus a 2014-capped data fetch, committed
+      together with the frozen pre-registration before any scored run. Or pause stock-signal research.</p>
+  </section>
+
+  <footer>Source: trial ledger R-0008, data/E2_result.json, Alpaca paper account activities (read-only), paper/AUDIT.md, paper/tests replays. Proposed study metrics are intentionally unfilled.</footer>
+</main>
+</body>
+</html>
