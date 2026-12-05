@@ -77,7 +77,7 @@ For hypothesis 1 only. To be turned into a committed pre-registration if, and on
 | Primary metric | Sharpe difference vs the static 25×4 portfolio (rebalanced monthly, same costs) |
 | Gates (all) | Sharpe difference > 0; max drawdown ≤ ⅔ of static; return > 90th pct of random timing (each sleeve's signal shifted by one random offset ≥ 12 months); holds at 10 bps; ≥ 30 sleeve switches in the window |
 | Also reported | Static 4-asset mix at the same average exposure; SPY 60 / T-bills 40 (the paper allocation); bootstrap interval; results by year and by sleeve |
-| First judgment | **2005-09-01 → 2014-12-31** (corrected from 2005-01-01: GLD launched 2004-11-18 and needs 10 month-ends; see [`E3_PREREG_DRAFT.md`](E3_PREREG_DRAFT.md)). EFA, IEF and GLD have never been read here; SPY's 1999-2014 path has (7 trials) |
+| First judgment | **2005-09-01 → 2014-12-31** (corrected from 2005-01-01: GLD launched 2004-11-18 and needs 10 month-ends; see [`E3_PREREG.md`](E3_PREREG.md)). EFA, IEF and GLD have never been read here; SPY's 1999-2014 path has (7 trials) |
 | Then | 2015-01-01 → 2020-12-31 only after a pass (SPY's path there is known from E2: disclose) |
 | Locked | 2021-01-01 → 2026-11-30, untouched, once only, after a validation pass and a written decision |
 | Stop rule | One rule, no variations. A fail ends the multi-asset trend line here |

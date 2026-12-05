@@ -4,7 +4,8 @@ Same discipline as the crypto round (pre-registration, ledger, locked test), mov
 with 27 years of data and ~0.02% costs. Rules: [`RULES.md`](RULES.md). Round E1 is closed: [`CONCLUSION_E1.md`](CONCLUSION_E1.md).
 Round E2 is a single pre-registered re-test of Q-004 on 2015-2020: [`E2_PREREG.md`](E2_PREREG.md), run with
 `../.venv/bin/python -m eq.e2` (one run only). Result: **FAIL**, Q-004 closed ([`CONCLUSION_E2.md`](CONCLUSION_E2.md)). Audit: [`AUDIT.md`](AUDIT.md).
-Next ideas (unrun): [`NEXT_HYPOTHESES.md`](NEXT_HYPOTHESES.md). Draft E3 pre-registration (not approved, not run): [`E3_PREREG_DRAFT.md`](E3_PREREG_DRAFT.md).
+Next ideas (unrun): [`NEXT_HYPOTHESES.md`](NEXT_HYPOTHESES.md). E3 pre-registration (approved 2026-12-05): [`E3_PREREG.md`](E3_PREREG.md), run once with
+`../.venv/bin/python -m eq.e3` after `python -m eq.data_e3 fetch` and committing `data/manifest_e3.json`.
 Evidence report: [`reports/stock_bot_evidence.html`](reports/stock_bot_evidence.html).
 
 ## Setup

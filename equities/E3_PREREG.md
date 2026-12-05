@@ -1,8 +1,17 @@
-# DRAFT: Round E3 pre-registration, multi-asset trend overlay (E3-01)
+# Round E3 pre-registration: multi-asset trend overlay (E3-01)
 
-**Status: draft, not a pre-registration, and not run.** It becomes a pre-registration only when the user
-approves it, the engine and data steps below are built and tested, and a commit freezes this file and that
-code together. No E3 code exists, and no EFA, IEF or GLD price in the evaluation window has been read.
+**Status: pre-registration, approved by the user on 2026-12-05, not yet run.** The commit that adds this file
+also freezes the engine (`eq/multi.py`), the 2014-capped data fetch (`eq/data_e3.py`) and the runner (`eq/e3.py`,
+plots `eq/e3_plots.py`), all tested on synthetic data only. At this commit no EFA, IEF or GLD price in the
+evaluation window has been read.
+
+**Order of work.** First, this commit. Second, `python -m eq.data_e3 fetch` downloads 2004-01-01 → 2014-12-31,
+and `data/manifest_e3.json` is committed with nothing else. Third, `python -m eq.e3` runs once. The runner refuses
+if this file, the E3 code or the manifest is uncommitted or changed, if any loaded row is after 2014-12-31, or if
+E3-01 already has a ledger row.
+
+**Round E3:** one hypothesis (E3-01), variation 0 only, one scored run. No variations, other lookbacks, weights
+or universes, whatever the result.
 
 ## Question
 Does moving each sleeve of a 4-ETF portfolio to T-bills when it is below its 10-month average beat holding
@@ -20,9 +29,9 @@ the same 4 sleeves at fixed weights, after costs?
 | Average | Simple mean of the last 10 month-end closes, **including** the current month-end. Prices are Yahoo dividend-adjusted (`auto_adjust=True`). A month with only a partial history still counts (GLD's first month-end is 2004-11-30) |
 | Signal | Close **>** average → sleeve in the ETF. Close **≤** average (equality included) → sleeve in T-bills. Fewer than 10 month-ends → T-bills |
 | Fill | Decided at the month-end close, traded at the **open of the next session** (the engine's next-open rule). No same-close fills |
-| Rebalancing | At every monthly fill, all four sleeves reset to 25% of total equity, held in the ETF or in T-bills. Between fills the share counts are fixed and the weights drift. No intra-month trades |
+| Rebalancing | At every monthly fill, all four sleeves reset to 25% of total equity, held in the ETF or in T-bills. Between fills the share counts are fixed and the weights drift. No intra-month trades. Exact convention (`eq/multi.py`): equity at the open E = Σ shares × open + T-bills; cost = bps × Σ\|25%·E − current sleeve value\| over the ETF sleeves; each sleeve is then set to its weight × (E − cost) |
 | Dividends | Included through adjusted prices, reinvested in the sleeve on the ex-date. No separate cash dividends and no taxes |
-| T-bills | The T-bill balance earns the same day's 13-week T-bill yield (`^IRX` close / 100 / 252) for each session. Missing `^IRX` days are forward-filled |
+| T-bills | The T-bill balance earns the same day's 13-week T-bill yield (`^IRX` close / 100 / 252) at each session's close, including fill days. Missing `^IRX` days are forward-filled. The portfolio starts at 1.0, all in T-bills, at the close before the first fill. Daily return = equity close / previous equity close − 1 |
 | Costs | **5 bps per side** on the ETF notional traded at each fill: switches plus drift corrections. Moving cash into or out of T-bills costs nothing extra. Stress: **10 bps** |
 | Leverage, shorts | None. Weights in [0, 0.25] per sleeve; the remainder is T-bills |
 
@@ -42,9 +51,13 @@ the same 4 sleeves at fixed weights, after costs?
   the shortlist.
 - **Prior use:** no file or commit here has read EFA, IEF or GLD (the only `GLD` match is the crypto pair
   EGLD). SPY's daily 2005-2014 data was read by all 7 E1 trials (the 1999-2014 train split).
-- **Not yet verified, so the run must check them before scoring:** every NYSE session present for all four
-  ETFs from 2004-11-18 to 2014-12-31, no NaN opens or closes, no open outside the high-low range, and `^IRX`
-  present.
+- **Checked by the runner before scoring (otherwise INSUFFICIENT EVIDENCE):** every NYSE session present for
+  all four ETFs from 2004-11-18 to 2014-12-31, no NaN opens or closes, no open outside the high-low range, and
+  `^IRX` present. Sessions come from SPY's dates and are compared with `eq/cal.py`.
+- **Data:** a fresh Yahoo download (`auto_adjust=True`) for all five series, including SPY, so they share one
+  snapshot. It goes to `data/raw/e3/` (gitignored), with hashes in `data/manifest_e3.json`.
+  - Yahoo's back-adjustment scales a fund's pre-2015 prices by one constant for each later dividend, so
+    returns inside the window carry no information from after it.
 
 ## Benchmarks
 1. **Fixed-weight portfolio** of the same ETFs: 25% each, the same monthly reset, fills, costs and data.
@@ -106,15 +119,24 @@ in excess of the same T-bill series, annualised by √252, over 2005-09-01 → 2
 - **FAIL:** the multi-asset trend line ends here. No other lookback, weights or universe is tried.
 - **INSUFFICIENT EVIDENCE:** report the blocker, and change nothing.
 
-## Gaps to close before this can be a fair, committed pre-registration
-1. **Engine.** `eq/engine.py` is single-asset with constant weights. E3 needs a multi-asset engine with
-   monthly resets, drift between fills and costs on drift trades. It must be written and tested on
-   synthetic data before the pre-registration commit.
-2. **Data cap.** `eq/data.py fetch` downloads every ticker through 2026-11-30, which would write locked-test
-   prices to disk. E3 needs a fetch that stops at 2014-12-31, with a hash manifest, for the first judgment.
-3. **SPY is not fresh.** Its 2005-2014 path was used by 7 E1 trials, and E1 found that single-SPY trend
-   (Q-001) cut drawdowns. The SPY sleeve is a quarter of the portfolio, so this partly re-uses known data.
-4. **One crisis.** 2008 is likely to decide gates 2 and 5. Gate 5 tests what remains without it, but a
-   9.3-year window with one crisis is weak evidence either way.
-5. **Hypothesis budget.** E3 would be a new round with one hypothesis and no variations. The round size and
-   stop rule need the user's approval.
+## Closed gaps and remaining caveats
+1. **Engine:** built (`eq/multi.py`), with tests on synthetic data (`tests/test_multi.py`).
+2. **Data cap:** built (`eq/data_e3.py`). It never requests, writes or loads a row after 2014-12-31, and
+   this is tested.
+3. **Hypothesis budget:** approved as a round of one, with no variations.
+4. **Caveat, SPY is not fresh.** Its 2005-2014 path was used by 7 E1 trials, and E1 found that single-SPY
+   trend (Q-001) cut drawdowns. The SPY sleeve is a quarter of the portfolio.
+5. **Caveat, one crisis.** 2008 is likely to decide gates 2 and 5. Gate 5 tests what remains without the
+   best year, but a 9.3-year window with one crisis is weak evidence either way.
+
+## Implementation details fixed here
+- **Random timing:** `numpy.random.default_rng(20261205).integers(12, 101, 1000)` gives the shifts k, applied
+  with `np.roll` along the month axis of the 112 × 4 signal matrix.
+- **Switches:** counted against the decision of the previous month-end. The first scored decision is compared
+  with 2005-07-29's.
+- **Best year (gate 5):** the calendar year with the largest overlay-minus-fixed compounded return at 5 bps.
+- **Sleeve contribution (reported):** the fixed portfolio with only that sleeve timed, minus the fixed
+  portfolio.
+- **Ledger row:** hyp `E3-01`, split `train` (the window lies inside E1's train split), rules `E3`. It records
+  the fixed portfolio in the `bh_*` columns, the exposure-matched mix in `matched_total`, and switches in
+  `entries` and `risk_cycles`.
