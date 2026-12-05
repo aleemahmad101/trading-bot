@@ -1,0 +1,138 @@
+{
+  "fetched_at": "2026-12-04T00:59:13+00:00",
+  "source": "Alpaca v2 bars, feed=sip, adjustment=all, 1Min",
+  "files": {
+    "SPY_2016.csv.gz": {
+      "sha256": "ff84c86d8708cc9722bfc8645016d6fffd99a994e66142bad05cac2aa01e10fa",
+      "rows": 190358,
+      "first": "2016-01-04T09:00:00Z",
+      "last": "2016-12-30T22:57:00Z"
+    },
+    "SPY_2017.csv.gz": {
+      "sha256": "29f5f7a6571473ded626a4bb9ca1555f6221f0775c74f1ea93016f836a58e953",
+      "rows": 171824,
+      "first": "2017-01-03T09:00:00Z",
+      "last": "2017-12-29T22:59:00Z"
+    },
+    "SPY_2018.csv.gz": {
+      "sha256": "9600c8b6850f286f3a91f44f5408f31baa0a7a6ddb9dca5123aae018cb7a0161",
+      "rows": 192848,
+      "first": "2018-01-02T09:00:00Z",
+      "last": "2019-01-01T00:59:00Z"
+    },
+    "SPY_2019.csv.gz": {
+      "sha256": "b359266dbf676ccb01ed9c6882d0f71b861c6b470356836f15d7cc7660a6e58d",
+      "rows": 190801,
+      "first": "2019-01-02T09:00:00Z",
+      "last": "2020-01-01T00:59:00Z"
+    },
+    "SPY_2020.csv.gz": {
+      "sha256": "d86a9e76dea8ec3e82c7a8c2007816142df40558cf61e66892b900bbe8a1920f",
+      "rows": 214280,
+      "first": "2020-01-02T09:00:00Z",
+      "last": "2021-01-01T00:59:00Z"
+    },
+    "SPY_2021.csv.gz": {
+      "sha256": "63c72a9987e79e6c2b64a3003c70d28e86b614151f7939c078a41d6a6eb477da",
+      "rows": 201757,
+      "first": "2021-01-04T09:00:00Z",
+      "last": "2021-12-31T22:59:00Z"
+    },
+    "SPY_2022.csv.gz": {
+      "sha256": "1fbff2ace62fd399fa8376254abd5806c82f17fd56c449625d9cb62845530830",
+      "rows": 212907,
+      "first": "2022-01-03T09:00:00Z",
+      "last": "2022-12-30T23:00:00Z"
+    },
+    "SPY_2023.csv.gz": {
+      "sha256": "a8e55048d0a4552b1a0c4788ec619108c1e2074512cc742fccfd92a1d808e701",
+      "rows": 202657,
+      "first": "2023-01-03T09:00:00Z",
+      "last": "2023-12-30T00:59:00Z"
+    },
+    "SPY_2024.csv.gz": {
+      "sha256": "972d78cde78c5d2fbd584fb02bcedb818b52f58d0f95b13fd93bf58341d9997a",
+      "rows": 197013,
+      "first": "2024-01-02T09:00:00Z",
+      "last": "2025-01-01T00:59:00Z"
+    },
+    "SPY_2025.csv.gz": {
+      "sha256": "d2ad55d086a344abe9e3db297d1b64ffe4e57df5d4a9281111892fa8228faf5d",
+      "rows": 211613,
+      "first": "2025-01-02T09:00:00Z",
+      "last": "2026-01-01T00:59:00Z"
+    },
+    "SPY_2026.csv.gz": {
+      "sha256": "1144fc467a9c42dd8f094bc86ab61be74e2bfc2a88239ea517613b13a941e0d6",
+      "rows": 207989,
+      "first": "2026-01-02T09:00:00Z",
+      "last": "2026-12-01T00:59:00Z"
+    },
+    "QQQ_2016.csv.gz": {
+      "sha256": "436db6de09aad2f2ec1cb072f93bdadc332ec482699014e5c6998fbad8dba48f",
+      "rows": 140306,
+      "first": "2016-01-04T09:00:00Z",
+      "last": "2016-12-30T22:53:00Z"
+    },
+    "QQQ_2017.csv.gz": {
+      "sha256": "34142b9c40cb1f5bafdce47b640e19013c8e1a032a036aff4e2d73adb79e0fca",
+      "rows": 140940,
+      "first": "2017-01-03T09:00:00Z",
+      "last": "2017-12-29T22:57:00Z"
+    },
+    "QQQ_2018.csv.gz": {
+      "sha256": "ecf1a536e51b74f9519f1439bedc67cc0198e0a1592f6e3ba8d4e9af295244a4",
+      "rows": 178027,
+      "first": "2018-01-02T09:00:00Z",
+      "last": "2019-01-01T00:59:00Z"
+    },
+    "QQQ_2019.csv.gz": {
+      "sha256": "f90b579fcd190b054ca5ef6d2fb9874054a44ced31c895fc3d9bfe753aef2ed9",
+      "rows": 181360,
+      "first": "2019-01-02T09:00:00Z",
+      "last": "2020-01-01T00:58:00Z"
+    },
+    "QQQ_2020.csv.gz": {
+      "sha256": "0ffb23408567afcec4d035371143a003a13c95a5a5afc10fd35194b07868aaf2",
+      "rows": 206818,
+      "first": "2020-01-02T09:00:00Z",
+      "last": "2021-01-01T00:59:00Z"
+    },
+    "QQQ_2021.csv.gz": {
+      "sha256": "1ddf91cf441deba74f47464f2812f2e174e99d15f3922a5e17854b47f657627b",
+      "rows": 203477,
+      "first": "2021-01-04T09:00:00Z",
+      "last": "2021-12-31T22:48:00Z"
+    },
+    "QQQ_2022.csv.gz": {
+      "sha256": "994889f01f4d0fc377b726facbd9fbbc09b97255a485afec417e85803ece102b",
+      "rows": 215635,
+      "first": "2022-01-03T09:00:00Z",
+      "last": "2022-12-30T22:59:00Z"
+    },
+    "QQQ_2023.csv.gz": {
+      "sha256": "d40033f4604e3b665c93d620b7dafc69bf4ecc672590b6803fdc5dc716941836",
+      "rows": 208178,
+      "first": "2023-01-03T09:00:00Z",
+      "last": "2023-12-30T00:59:00Z"
+    },
+    "QQQ_2024.csv.gz": {
+      "sha256": "b6441792f4cbfc4331e2172ca2d84ae10be99bd7cba6a5bf941b5f91dc72a07f",
+      "rows": 210608,
+      "first": "2024-01-02T09:00:00Z",
+      "last": "2025-01-01T00:59:00Z"
+    },
+    "QQQ_2025.csv.gz": {
+      "sha256": "284e3b7a66fa48fc72a2da20cf159bd2f87f1e9f7da6a9e1b670b11250a73aff",
+      "rows": 221418,
+      "first": "2025-01-02T09:00:00Z",
+      "last": "2026-01-01T00:59:00Z"
+    },
+    "QQQ_2026.csv.gz": {
+      "sha256": "e87a890a624fbdafbdd1fffe960adeafd24ccd284adc0bd2493b4ae926dcd575",
+      "rows": 214002,
+      "first": "2026-01-02T09:00:00Z",
+      "last": "2026-12-01T00:59:00Z"
+    }
+  }
+}
