@@ -18,7 +18,14 @@ Keys are read from `paper/.env` or `intraday/.env` (both gitignored).
 .venv/bin/python paper/rebalance.py --execute --force    # back to target even inside the band
 .venv/bin/python paper/rebalance.py --execute --queue    # market closed: queue buy-only orders for the next open
 ```
-Run it about once a week. Every run is appended to `data/journal.csv`.
+Run it about once a week. Every run is appended to `data/journal.csv`. If any order is still open (queued, or partly
+filled), a run places nothing and journals `open-orders`; order ids are written to the journal, and each
+order carries a `client_order_id` so a retried submission cannot place it twice. Audit and replay tests:
+[`AUDIT.md`](AUDIT.md).
+
+```bash
+.venv/bin/python paper/compare.py    # read-only: paper account vs a simulated 60/40 from the same start
+```
 
 ## What to watch
 Compare the paper account with a plain 60/40 of the same starting value: fills versus the last price,

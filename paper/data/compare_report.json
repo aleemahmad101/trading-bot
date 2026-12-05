@@ -1,0 +1,87 @@
+{
+  "convention": "- Starts with the account's deposits before its first fill, invested at the IEX open of the session of\n  the first fill, at exactly the target weights, fractional shares, no cash, no fees.\n- Rebalances to target with the same band (config.json) checked at every session's close and traded at\n  the next session's open, at the open price, with no costs.\n- Dividends are credited as cash on the pay date, at the per-share amount the paper account received,\n  and are reinvested only at the next rebalance (the same as the paper account).\n- Both sides are marked at the same IEX daily close. Alpaca's own position marks are reported\n  separately.",
+  "start_session": "2026-12-04",
+  "deposit": 100000.0,
+  "sessions": 1,
+  "last_session": "2026-12-04",
+  "fills": [
+    {
+      "day": "2026-12-04",
+      "symbol": "SGOV",
+      "side": "buy",
+      "qty": 397.0,
+      "price": 100.47,
+      "order_id": "c59487e6-df9c-4071-9633-eb142667aebc",
+      "session_open_iex": 100.465,
+      "slippage_bps": 0.5
+    },
+    {
+      "day": "2026-12-04",
+      "symbol": "SGOV",
+      "side": "buy",
+      "qty": 1.128695132,
+      "price": 100.47,
+      "order_id": "c59487e6-df9c-4071-9633-eb142667aebc",
+      "session_open_iex": 100.465,
+      "slippage_bps": 0.5
+    },
+    {
+      "day": "2026-12-04",
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": 80.0,
+      "price": 734.07,
+      "order_id": "59f45aec-ece5-4a76-85cd-4549d2f5e511",
+      "session_open_iex": 734.21,
+      "slippage_bps": -1.91
+    },
+    {
+      "day": "2026-12-04",
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": 1.054926641,
+      "price": 734.07,
+      "order_id": "59f45aec-ece5-4a76-85cd-4549d2f5e511",
+      "session_open_iex": 734.21,
+      "slippage_bps": -1.91
+    }
+  ],
+  "dividends_received": [],
+  "fees": -0.01,
+  "daily": [
+    {
+      "day": "2026-12-04",
+      "paper_equity": 99520.96,
+      "bench_equity": 99507.58,
+      "gap": 13.37,
+      "paper_weights": {
+        "SGOV": 0.4019,
+        "SPY": 0.5931
+      },
+      "paper_drift": 0.0069,
+      "paper_cash": 500.01,
+      "bench_rebalance_next_open": false
+    }
+  ],
+  "attribution": {
+    "gap": 13.37,
+    "execution": 9.26,
+    "cash_and_sizing": 4.11,
+    "rebalance_timing_and_other": -0.0,
+    "single_entry_exact": true
+  },
+  "reconciliation": {
+    "cash_rebuilt": 500.01,
+    "cash_broker": 500.01,
+    "shares_rebuilt": {
+      "SGOV": 398.128695132,
+      "SPY": 81.054926641
+    },
+    "shares_broker": {
+      "SGOV": 398.128695132,
+      "SPY": 81.054926641
+    },
+    "equity_broker_marks": 99514.47,
+    "equity_iex_close": 99520.96
+  }
+}
