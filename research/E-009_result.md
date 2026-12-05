@@ -44,7 +44,7 @@ closed.
 
 - Σc_r = +105.97 USDT (+1.06 pp). Bootstrap over releases (10,000 draws): **95% CI −337.71 to
   +760.47 USDT**, P(Σ ≤ 0) = 0.42. **Without 2022-02-10, Σc_r = −159.78 USDT.**
-- The residual +1.06 pp (Δ − Σc_r) is compounding: different stake sizes on the 298 trades both runs share.
+- The residual +1.06 pp (Δ − Σc_r) is compounding: different stake sizes on the 289 trades both runs share (298 filtered trades minus 9 replacements).
   Half the headline improvement is therefore a sizing side effect of the trades that changed, not the
   outcome of those trades.
 
@@ -65,7 +65,7 @@ strategy is 2.75 pp *below* exposure-matched BTC.
   than random comparable dates did. With effects in just 6 windows, that comes down to which few dates catch
   a breakout. One date contributed more than the whole net effect. That is the pattern the clustered and
   leave-one-out checks were pre-registered to catch.
-- The mechanism is not supported in a direction-consistent way: 3 windows helped, 3 hurt, and 29 did nothing.
+- The mechanism is not supported in a direction-consistent way: release contributions are 2 positive, 4 negative and 29 zero.
   H-001's 20-day breakouts rarely trigger in a CPI window (13 of 302 entries, 4.3%, similar to the 3.8% of
   time the windows cover). So CPI timing is not where H-001's losses come from.
 - The train split was exploratory (H-001 was chosen after seeing train), which is one more reason the
@@ -83,7 +83,7 @@ strategy is 2.75 pp *below* exposure-matched BTC.
 **Data coverage.**
 - **CPI calendar:** 36 BLS CPI releases in train, with times verified from each release's embargo line. Every
   date was announced in the previous release and kept, so there were no schedule changes.
-- **Candles:** OKX 4h for all 18 pairs, 6,582 of 6,582 candles in train (no gaps). BTC 1h for the
+- **Candles:** OKX 4h for all 18 pairs, 6,576 of 6,576 candles in train (no gaps). BTC 1h for the
   benchmark.
 - **Excluded release:** 1 (falls in the 121-candle warm-up).
 - **Runtime:** macOS arm64, Python 3.12.16, Freqtrade 2026.10 in `.venv-ft`.

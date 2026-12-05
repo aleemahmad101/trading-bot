@@ -26,6 +26,8 @@ Code, configs and trial log for an honest edge-research project: **do simple, or
 | H-009 Low-volume daily reversal | Liquidity provision | 2,416 | −98.2% | +55.6% | ❌ |
 | H-015 H-001 + CPI entry blackout (event study, [result](research/E-009_result.md)) | Scheduled-release filter | 298 | +22.4% | +21.4% | ❌ fails clustered and leave-one-release-out checks |
 
+Later work: [H-015 / E-009](research/E-009_result.md) (CPI blackout, rejected) and a descriptive [H-001 diagnostic](research/H001_diagnostic.md) (decision: save the last hypothesis slot).
+
 5 hypothesis trials, 0 survivors. No validation or locked-test runs were made, so the locked test period is still clean. None of the 5 reference baselines beat BTC buy-and-hold either.
 
 ## Layout

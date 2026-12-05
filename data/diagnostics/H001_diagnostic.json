@@ -1,0 +1,279 @@
+{
+ "commit": "32cb732",
+ "train": [
+  "2021-11-10 00:00:00+00:00",
+  "2024-11-10 00:00:00+00:00"
+ ],
+ "costs": {
+  "0.15": {
+   "run": "E-001R",
+   "exposure_e": 0.328465,
+   "ledger": {
+    "total_trades": 302,
+    "profit_total_pct": 20.3,
+    "wallet_max_dd_pct": 39.03,
+    "avg_exposure_pct": 32.85,
+    "btc_matched_return_pct": 21.53
+   },
+   "recomputed": {
+    "total_trades": 302,
+    "profit_total_pct": 20.3,
+    "wallet_max_dd_pct": 39.03,
+    "avg_exposure_pct": 32.85,
+    "btc_matched_return_pct": 21.53
+   },
+   "diff_vs_expected": {
+    "total_trades": 0,
+    "profit_total_pct": 0.0,
+    "wallet_max_dd_pct": 0.0,
+    "avg_exposure_pct": 0.0,
+    "btc_matched_return_pct": 0.0
+   },
+   "exposure_py_check": {
+    "btc_matched_return_pct": 21.53,
+    "avg_exposure_pct": 32.85
+   },
+   "h001_return_pct": 20.4084,
+   "btc_matched_return_pct": 21.5348,
+   "terminal_gap_pp": -1.1263,
+   "sum_monthly_gap_pp": -1.1263,
+   "sum_check_abs_err_pp": 0.0,
+   "h001_max_dd_daily_pct": 38.69,
+   "btc_matched_max_dd_daily_pct": 31.23,
+   "worst_months_pp": {
+    "2024-01": -13.987,
+    "2024-10": -12.836,
+    "2024-08": -12.228
+   },
+   "best_months_pp": {
+    "2024-03": 23.757,
+    "2023-12": 23.533,
+    "2024-02": 16.102
+   },
+   "gap_without_worst_month_pp": 12.861,
+   "months_negative": 20,
+   "months_total": 37,
+   "pnl_reconciliation": {
+    "sum_trade_profit_abs": 2030.1,
+    "final_balance_minus_start": 2030.1,
+    "wallet_final_mark_minus_start": 2040.84,
+    "force_exits_at_end": 5,
+    "open_trades_at_end": 0
+   },
+   "trade_concentration": {
+    "top5_trades_share_of_net_pct": 220.3,
+    "net_without_top5_usdt": -2443.02
+   },
+   "timing": {
+    "start": "2021-11-30 04:00:00",
+    "end": "2024-11-10 00:00:00",
+    "days": 1077,
+    "benchmark_first_price": "BTC 1h open at backtest start",
+    "benchmark_last_price": "close of the 1h candle opening 2024-11-10 00:00 UTC (last daily close label = end day)"
+   }
+  },
+  "0.25": {
+   "run": "E-001H",
+   "exposure_e": 0.328585,
+   "ledger": {
+    "total_trades": 302,
+    "profit_total_pct": 16.55,
+    "wallet_max_dd_pct": 39.71,
+    "avg_exposure_pct": 32.86,
+    "btc_matched_return_pct": 21.54
+   },
+   "recomputed": {
+    "total_trades": 302,
+    "profit_total_pct": 16.55,
+    "wallet_max_dd_pct": 39.71,
+    "avg_exposure_pct": 32.86,
+    "btc_matched_return_pct": 21.54
+   },
+   "diff_vs_expected": {
+    "total_trades": 0,
+    "profit_total_pct": 0.0,
+    "wallet_max_dd_pct": 0.0,
+    "avg_exposure_pct": 0.0,
+    "btc_matched_return_pct": 0.0
+   },
+   "exposure_py_check": {
+    "btc_matched_return_pct": 21.54,
+    "avg_exposure_pct": 32.86
+   },
+   "h001_return_pct": 16.7242,
+   "btc_matched_return_pct": 21.5413,
+   "terminal_gap_pp": -4.8171,
+   "sum_monthly_gap_pp": -4.8171,
+   "sum_check_abs_err_pp": 0.0,
+   "h001_max_dd_daily_pct": 39.38,
+   "btc_matched_max_dd_daily_pct": 31.24,
+   "worst_months_pp": {
+    "2024-01": -13.87,
+    "2024-10": -12.822,
+    "2024-08": -11.968
+   },
+   "best_months_pp": {
+    "2023-12": 22.994,
+    "2024-03": 22.932,
+    "2024-02": 15.469
+   },
+   "gap_without_worst_month_pp": 9.053,
+   "months_negative": 21,
+   "months_total": 37,
+   "pnl_reconciliation": {
+    "sum_trade_profit_abs": 1655.05,
+    "final_balance_minus_start": 1655.05,
+    "wallet_final_mark_minus_start": 1672.42,
+    "force_exits_at_end": 5,
+    "open_trades_at_end": 0
+   },
+   "trade_concentration": {
+    "top5_trades_share_of_net_pct": 264.0,
+    "net_without_top5_usdt": -2714.97
+   },
+   "timing": {
+    "start": "2021-11-30 04:00:00",
+    "end": "2024-11-10 00:00:00",
+    "days": 1077,
+    "benchmark_first_price": "BTC 1h open at backtest start",
+    "benchmark_last_price": "close of the 1h candle opening 2024-11-10 00:00 UTC (last daily close label = end day)"
+   }
+  }
+ },
+ "inputs": {
+  "E-001R": {
+   "result_zip": "user_data/backtest_results/E-001R/train/backtest-result-2026-12-05_07-45-50.zip",
+   "sha256_16": "64a2ed0297eaf105",
+   "freqtrade": "2026.10",
+   "fee": 0.0015
+  },
+  "E-001H": {
+   "result_zip": "user_data/backtest_results/E-001H/train/backtest-result-2026-12-05_07-52-26.zip",
+   "sha256_16": "2ec1ab34f5d97319",
+   "freqtrade": "2026.10",
+   "fee": 0.0025
+  },
+  "candles": {
+   "BTC/USDT": {
+    "file": "user_data/data/okx/BTC_USDT-4h.feather",
+    "sha256_16": "98a8b84aefacc497",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "ETH/USDT": {
+    "file": "user_data/data/okx/ETH_USDT-4h.feather",
+    "sha256_16": "cf7ebc2462fd1106",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "SOL/USDT": {
+    "file": "user_data/data/okx/SOL_USDT-4h.feather",
+    "sha256_16": "ec55afe9d0b24fa9",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "XRP/USDT": {
+    "file": "user_data/data/okx/XRP_USDT-4h.feather",
+    "sha256_16": "f0f63ca5c730cf6d",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "DOGE/USDT": {
+    "file": "user_data/data/okx/DOGE_USDT-4h.feather",
+    "sha256_16": "877a8b8b2b4b281b",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "SHIB/USDT": {
+    "file": "user_data/data/okx/SHIB_USDT-4h.feather",
+    "sha256_16": "a053dd39de59cfd6",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "DOT/USDT": {
+    "file": "user_data/data/okx/DOT_USDT-4h.feather",
+    "sha256_16": "a449008be7e0c03e",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "FIL/USDT": {
+    "file": "user_data/data/okx/FIL_USDT-4h.feather",
+    "sha256_16": "b3187b179651a287",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "TRX/USDT": {
+    "file": "user_data/data/okx/TRX_USDT-4h.feather",
+    "sha256_16": "fb753a1f42f31e0a",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "AVAX/USDT": {
+    "file": "user_data/data/okx/AVAX_USDT-4h.feather",
+    "sha256_16": "ea3bf2c17c20f79d",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "ATOM/USDT": {
+    "file": "user_data/data/okx/ATOM_USDT-4h.feather",
+    "sha256_16": "2ddca4fc31557f3e",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "AXS/USDT": {
+    "file": "user_data/data/okx/AXS_USDT-4h.feather",
+    "sha256_16": "2aa50a5ff948e481",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "THETA/USDT": {
+    "file": "user_data/data/okx/THETA_USDT-4h.feather",
+    "sha256_16": "b62775137cb25bdc",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "BCH/USDT": {
+    "file": "user_data/data/okx/BCH_USDT-4h.feather",
+    "sha256_16": "f0d10eb42e01b07b",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "LINK/USDT": {
+    "file": "user_data/data/okx/LINK_USDT-4h.feather",
+    "sha256_16": "591f166bb956ccd4",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "LTC/USDT": {
+    "file": "user_data/data/okx/LTC_USDT-4h.feather",
+    "sha256_16": "786eb6f7180048f5",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "NEAR/USDT": {
+    "file": "user_data/data/okx/NEAR_USDT-4h.feather",
+    "sha256_16": "d8c121b1e1ce26ee",
+    "train_candles": 6576,
+    "expected": 6576
+   },
+   "CHZ/USDT": {
+    "file": "user_data/data/okx/CHZ_USDT-4h.feather",
+    "sha256_16": "90812539c9a77166",
+    "train_candles": 6576,
+    "expected": 6576
+   }
+  },
+  "btc_1h": {
+   "file": "user_data/data/okx/BTC_USDT-1h.feather",
+   "sha256_16": "c9c795f238637759"
+  }
+ },
+ "pairs_losing_015": 8,
+ "top3_pairs_share_of_net_015_pct": 143.5,
+ "year_gap_pp_015": {
+  "2021": 1.869,
+  "2022": -9.122,
+  "2023": 30.028,
+  "2024": -23.902
+ }
+}

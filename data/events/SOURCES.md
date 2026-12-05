@@ -17,5 +17,5 @@ Outside this table: the October 2025 CPI was never published (2025 lapse in appr
 ## Candles
 OKX spot 4h candles for the 18 dev pairs and BTC/USDT 1h (for the exposure benchmark), downloaded
 2026-12-04 with `freqtrade download-data` (Freqtrade 2026.10) for 2021-11-10 → 2024-11-11. They are not
-committed (see `.gitignore`). All 18 pairs have all 6,582 4h candles in train, with no gaps. The data starts
+committed (see `.gitignore`). All 18 pairs have all 6,576 4h candles in train (2021-11-10 00:00 → 2024-11-09 20:00, end exclusive), with no gaps. The download also holds the 6 candles of 2024-11-10: the backtest's final force-exit mark uses the open of the 2024-11-10 00:00 candle, at the train boundary, as E-001 did. The data starts
 at train start, as in E-001. Re-running E-001 on this data (E-001R) reproduces every recorded metric.
